@@ -4,6 +4,7 @@
     ../../modules/base.nix
     ../../modules/desktop.nix
     ../../modules/disk.nix
+    ../../modules/office.nix
     ../../modules/photos.nix
     ../../modules/remote-access.nix
     ../../modules/updates.nix

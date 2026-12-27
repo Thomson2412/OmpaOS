@@ -1,12 +1,11 @@
 # OmpaOS
 
-Best simple OS for the Ompas: NixOS 26.11 with GNOME, Google Chrome, Bitwarden
-and Tailscale.
+Best simple OS for the Ompas: NixOS 26.11
 
 | Path | What |
 | --- | --- |
 | `hosts/ompaos/` | This computer: hostname and which modules it uses |
-| `modules/` | The system itself: base, desktop, disk layout, photo import, remote access, updates, users |
+| `modules/` | The system itself: base, desktop, office, disk layout, photo import, remote access, updates, users |
 | `installer/` | The USB installer |
 
 There is one account, `oma`, which can use `sudo`. The first password is

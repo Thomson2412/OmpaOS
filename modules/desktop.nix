@@ -21,6 +21,12 @@
     bitwarden-desktop
     gnomeExtensions.dash-to-dock
     google-chrome
+
+    # Spell checking in GNOME apps
+    hunspellDicts.nl_NL
+    hunspellDicts.de_DE
+    hunspellDicts.en_GB-ise
+    hunspellDicts.en_US
   ];
 
   # Policies; these also apply to Google Chrome.
@@ -33,6 +39,13 @@
       # Leave passwords to Bitwarden.
       PasswordManagerEnabled = false;
       DefaultBrowserSettingEnabled = false;
+      SpellcheckEnabled = true;
+      SpellcheckLanguage = [
+        "nl"
+        "de"
+        "en-GB"
+        "en-US"
+      ];
     };
   };
 
@@ -48,6 +61,7 @@
       settings = {
         "org/gnome/shell".favorite-apps = [
           "google-chrome.desktop"
+          "onlyoffice-desktopeditors.desktop"
           "foto-import.desktop"
           "bitwarden.desktop"
           "org.gnome.Nautilus.desktop"
