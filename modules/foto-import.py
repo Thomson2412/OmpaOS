@@ -1,5 +1,5 @@
 """Copy new photos and videos from a memory card to
-Afbeeldingen/YEAR/YEAR-MONTH. Afterwards it can remove them from the card,
+Afbeeldingen/YEAR-MONTH. Afterwards it can remove them from the card,
 but only if asked, and only photos with an identical copy on the computer."""
 
 import filecmp
@@ -73,7 +73,7 @@ def copy_photo(source, pictures):
     info = source.stat()
     taken = datetime.fromtimestamp(info.st_mtime)
     # Some cameras store no date, which shows up as 1970.
-    folder = pictures / (f"{taken:%Y/%Y-%m}" if taken.year >= 1990 else "Onbekend")
+    folder = pictures / (f"{taken:%Y-%m}" if taken.year >= 1990 else "Onbekend")
     folder.mkdir(parents=True, exist_ok=True)
 
     # Same name and size: already imported. Same name only: another photo.
