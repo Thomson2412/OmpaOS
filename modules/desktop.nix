@@ -68,8 +68,12 @@
         ];
         "org/gnome/shell".enabled-extensions = [ pkgs.gnomeExtensions.dash-to-dock.extensionUuid ];
         "org/gnome/shell/extensions/dash-to-dock" = {
-          dock-fixed = true; # always visible
-          disable-overview-on-startup = true; # start on the desktop
+          dock-fixed = true;
+          extend-height = true;
+          show-apps-at-top = true;
+          custom-theme-shrink = true;
+          dash-max-icon-size = lib.gvariant.mkInt32 36;
+          disable-overview-on-startup = true;
         };
         "org/gnome/desktop/wm/preferences".button-layout = "appmenu:minimize,maximize,close";
       };
