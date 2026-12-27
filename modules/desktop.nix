@@ -80,11 +80,28 @@
     }
   ];
 
-  # Sound and printing
+  # Sound
   services.pipewire = {
     enable = true;
     alsa.enable = true;
     pulse.enable = true;
   };
+
+  # Printing
   services.printing.enable = true;
+  services.printing.drivers = [ pkgs.cnijfilter2 ];
+  services.avahi.nssmdns4 = true;
+  services.ipp-usb.enable = true;
+  hardware.printers = {
+    ensureDefaultPrinter = "Canon";
+    ensurePrinters = [
+      {
+        name = "Canon";
+        description = "Canon TS5350i";
+        deviceUri = "socket://cEEE38400000.local:9100";
+        model = "canonts5350i.ppd";
+        ppdOptions.PageSize = "A4";
+      }
+    ];
+  };
 }
